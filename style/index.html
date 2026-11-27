@@ -114,6 +114,12 @@ ul.plain li::before { content: ""; flex: none; width: 8px; height: 8px; border-r
 .knob { position: absolute; top: -6px; width: 22px; height: 22px; margin-inline-start: -11px; border-radius: 50%; background: var(--accent); border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--accent); }
 .trait p { font-size: 15px; }
 .bars { gap: 22px; }
+
+.plan { display: flex; flex-direction: column; gap: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+.weeks { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.weeks li { display: flex; flex-direction: column; gap: 3px; font-size: 16px; }
+.weeks .wk { font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; }
+[dir="rtl"] .weeks .wk { letter-spacing: 0; font-size: 14px; }
 </style>
 </head>
 <body>
@@ -156,8 +162,10 @@ ul.plain li::before { content: ""; flex: none; width: 8px; height: 8px; border-r
     <p class="muted" id="r-lead"></p>
     <div class="warn" id="r-warn" hidden></div>
     <div class="pick" id="r-line"></div>
-    <div class="pick" id="r-stand"></div>
     <div class="bars" id="r-bars"></div>
+    <div class="pick" id="r-stand"></div>
+    <button class="btn" type="button" id="plan-btn"></button>
+    <div class="plan" id="plan" hidden><h2 id="plan-title"></h2><ol class="weeks" id="plan-weeks"></ol><p class="fine" id="plan-note"></p></div>
     <p id="r-book"></p>
     <p class="fine" id="r-fine"></p>
     <button class="btn ghost" type="button" id="again"></button>
@@ -239,6 +247,29 @@ ul.plain li::before { content: ""; flex: none; width: 8px; height: 8px; border-r
       book: "Mark your five positions on Workbook Sheet 3. Then think: how does this profile show up when you are under pressure?",
       rFine: "This shows how you see yourself today. Statements come from the public-domain International Personality Item Pool (ipip.ori.org): the Mini-IPIP plus two more statements per trait from the same Big-Five questionnaire.",
       again: "Take it again",
+      planBtn: "Show my 4-week plan", planHide: "Hide the plan",
+      planTitle: function (n) { return n ? "Your 4-week plan: " + n : "Your 4-week plan"; },
+      weeks: ["Week 1 · Notice", "Week 2 · Stretch", "Week 3 · Work with the opposite style", "Week 4 · Review"],
+      planNote: "Take a screenshot to keep this plan. Copy your week 1 action into the 30-day action plan in your workbook. This is a ready-made starting plan, so adapt it to your work. The aim is to widen your style, not to change who you are.",
+      w1: function (pole) { return "Notice when your lean towards \"" + pole + "\" helps you this week, and when it gets in the way. Write one example of each."; },
+      w4: "Ask one colleague how your style affects them. Keep what works, and choose one habit to continue.",
+      balanced: ["Notice in which situations you change your style, and whether it is a choice or a habit.",
+                 "Under pressure this week, notice which end of each slider you move towards.",
+                 "Pick one colleague whose style differs from yours, and ask how they prefer to work with you."],
+      stretch: {
+        o: ["Once this week, try a new way of doing a routine task before you judge it.", "Pick one idea and take it all the way to finished before you start another."],
+        c: ["Each morning, write your top three tasks and a finish time for each.", "Give one task with a clear result and deadline, and let the person plan how to do it."],
+        e: ["In each meeting, share one thought in the first ten minutes.", "In each meeting, ask a question and wait for the answer before you speak again."],
+        a: ["Before you disagree, say one thing you value in the other person's view.", "Once this week, say the difficult thing you would normally hold back, using SBI."],
+        s: ["Use STOP at the first body signal of stress, at least once a day.", "In tense moments, say out loud that you see the pressure, and what you will do about it."]
+      },
+      other: {
+        o: ["With someone who loves new ideas: ask for the idea and one small first step to test it.", "With someone practical: bring the evidence and the first step, not only the vision."],
+        c: ["With someone organised: tell them your plan and timing early, even if it may change.", "With someone flexible: agree on check-in points, and do not check in between them."],
+        e: ["With someone outgoing: tell them you need time to think, and say when you will come back with an answer.", "With someone quiet: send the topic before the meeting, and ask for their view one to one."],
+        a: ["With someone who values harmony: ask for their opinion first, and thank them when they disagree with you.", "With someone direct: do not take it personally. Ask what result they want."],
+        s: ["With someone very calm: tell them what worries you in clear facts, so they see the urgency.", "With someone who feels stress strongly: listen first, then give certainty about the next step."]
+      },
       lineLabel: "Your style in one line", standLabel: "What stands out most",
       lineTwo: function (a, b) { return "You are " + a + ", and " + b + "."; },
       lineOne: function (a) { return "You are " + a + ", and balanced on the other four traits."; },
@@ -301,6 +332,29 @@ ul.plain li::before { content: ""; flex: none; width: 8px; height: 8px; border-r
       book: "حدّد مواضعك الخمسة في الورقة 3 من كتيّب المشارك. ثم فكّر: كيف يظهر هذا الأسلوب عندما تكون تحت الضغط؟",
       rFine: "تعرض هذه النتيجة نظرتك إلى نفسك اليوم. العبارات مأخوذة من «بنك عبارات الشخصية الدولي» المتاح للجميع (ipip.ori.org): مقياس Mini-IPIP مع عبارتين إضافيتين لكل سمة من استبيان السمات الخمس نفسه.",
       again: "أعد الاختبار",
+      planBtn: "اعرض خطتي لأربعة أسابيع", planHide: "أخفِ الخطة",
+      planTitle: function (n) { return n ? "خطتك لأربعة أسابيع: " + n : "خطتك لأربعة أسابيع"; },
+      weeks: ["الأسبوع 1 · لاحِظ", "الأسبوع 2 · وسّع أسلوبك", "الأسبوع 3 · تعامل مع الأسلوب المعاكس", "الأسبوع 4 · راجِع"],
+      planNote: "التقط صورة للشاشة لتحتفظ بالخطة. انقل خطوة الأسبوع الأول إلى خطة الثلاثين يومًا في كتيّب المشارك. هذه خطة جاهزة كنقطة بداية، فعدّلها بما يناسب عملك. الهدف أن توسّع أسلوبك، لا أن تغيّر شخصيتك.",
+      w1: function (pole) { return "لاحِظ هذا الأسبوع متى يفيدك ميلك إلى «" + pole + "» ومتى يعيقك، واكتب مثالًا لكل حالة."; },
+      w4: "اسأل زميلًا كيف يؤثر أسلوبك فيه. احتفظ بما ينجح واختر عادة واحدة تستمر عليها.",
+      balanced: ["لاحِظ في أي المواقف تغيّر أسلوبك، وهل هو اختيار أم عادة.",
+                 "تحت الضغط هذا الأسبوع، لاحِظ إلى أي طرف تتحرك في كل مقياس.",
+                 "اختر زميلًا يختلف أسلوبه عن أسلوبك واسأله كيف يفضّل أن يعمل معك."],
+      stretch: {
+        o: ["مرة هذا الأسبوع، جرّب طريقة جديدة لمهمة معتادة قبل أن تحكم عليها.", "اختر فكرة واحدة وأكملها حتى النهاية قبل أن تبدأ غيرها."],
+        c: ["كل صباح، اكتب أهم ثلاث مهام ووقت الانتهاء من كل واحدة.", "أسند مهمة واحدة بنتيجة وموعد واضحين، واترك لصاحبها تخطيط الطريقة."],
+        e: ["في كل اجتماع، شارك برأي واحد في أول عشر دقائق.", "في كل اجتماع، اطرح سؤالًا وانتظر الإجابة قبل أن تتكلم مجددًا."],
+        a: ["قبل أن تعترض، اذكر شيئًا واحدًا تقدّره في رأي الطرف الآخر.", "مرة هذا الأسبوع، قل الأمر الصعب الذي كنت ستسكت عنه، بأسلوب SBI."],
+        s: ["استخدم STOP عند أول إشارة توتر في جسدك، مرة يوميًا على الأقل.", "في اللحظات المتوترة، قل بصوت مسموع إنك ترى الضغط وماذا ستفعل حياله."]
+      },
+      other: {
+        o: ["مع من يحب الأفكار الجديدة: اطلب منه الفكرة وخطوة أولى صغيرة لتجربتها.", "مع الشخص العملي: قدّم الدليل والخطوة الأولى، لا الرؤية فقط."],
+        c: ["مع الشخص المنظّم: أخبره بخطتك وتوقيتك مبكرًا حتى لو تغيّرت لاحقًا.", "مع الشخص المرن: اتفقا على نقاط متابعة محددة، ولا تتابعه بينها."],
+        e: ["مع الشخص الاجتماعي: أخبره أنك تحتاج وقتًا للتفكير وحدّد متى ستعود بالجواب.", "مع الشخص الهادئ: أرسل له الموضوع قبل الاجتماع واسأله عن رأيه على انفراد."],
+        a: ["مع من يحرص على الانسجام: اسأله عن رأيه أولًا، واشكره عندما يخالفك.", "مع الشخص الصريح: لا تأخذ كلامه على محمل شخصي، واسأله عن النتيجة التي يريدها."],
+        s: ["مع الشخص شديد الهدوء: اشرح له ما يقلقك بحقائق واضحة ليدرك أهمية الأمر.", "مع من يتأثر بالضغط بقوة: أصغِ أولًا، ثم وضّح له الخطوة التالية بثقة."]
+      },
       lineLabel: "أسلوبك في سطر واحد", standLabel: "أبرز ما يميّزك",
       lineTwo: function (a, b) { return "تميل إلى " + a + "، وإلى " + b + "."; },
       lineOne: function (a) { return "تميل إلى " + a + "، وأنت متوازن في السمات الأربع الأخرى."; },
@@ -347,7 +401,7 @@ ul.plain li::before { content: ""; flex: none; width: 8px; height: 8px; border-r
     }
   };
 
-  var lang = "en", idx = 0, screen = "intro";
+  var lang = "en", idx = 0, screen = "intro", planOpen = false;
   var answers = new Array(ITEMS.length).fill(0);
   var $ = function (id) { return document.getElementById(id); };
 
@@ -457,6 +511,12 @@ ul.plain li::before { content: ""; flex: none; width: 8px; height: 8px; border-r
       st.querySelector(".what").textContent = t.names[top] + " · " + (side(top) ? t.high[top] : t.low[top]);
       st.querySelector("p").textContent = t.stand[top][side(top)];
     }
+    if (marked.length) {
+      var f = marked[0], fs = side(f);
+      renderPlan(t, t.planTitle(t.names[f]), [t.w1(fs ? t.high[f] : t.low[f]), t.stretch[f][fs], t.other[f][fs], t.w4]);
+    } else {
+      renderPlan(t, t.planTitle(""), t.balanced.concat([t.w4]));
+    }
     $("r-book").textContent = t.book;
     $("r-fine").textContent = t.rFine;
     $("again").textContent = t.again;
@@ -482,7 +542,23 @@ ul.plain li::before { content: ""; flex: none; width: 8px; height: 8px; border-r
     if (idx < ITEMS.length - 1) { idx += 1; renderQuestion(); }
     else { show("result"); renderResult(); }
   });
-  $("again").addEventListener("click", function () { answers.fill(0); idx = 0; show("intro"); renderAll(); });
+  $("again").addEventListener("click", function () { answers.fill(0); idx = 0; planOpen = false; show("intro"); renderAll(); });
+
+  function renderPlan(t, title, weeks) {
+    $("plan-btn").textContent = planOpen ? t.planHide : t.planBtn;
+    $("plan-btn").setAttribute("aria-expanded", planOpen ? "true" : "false");
+    $("plan").hidden = !planOpen;
+    $("plan-title").textContent = title;
+    var ol = $("plan-weeks"); ol.innerHTML = "";
+    weeks.forEach(function (text, i) {
+      var li = document.createElement("li");
+      var wk = document.createElement("span"); wk.className = "wk"; wk.textContent = t.weeks[i];
+      var tx = document.createElement("span"); tx.textContent = text;
+      li.appendChild(wk); li.appendChild(tx); ol.appendChild(li);
+    });
+    $("plan-note").textContent = t.planNote;
+  }
+  $("plan-btn").addEventListener("click", function () { planOpen = !planOpen; renderResult(); });
 
   renderAll();
 })();

@@ -103,6 +103,12 @@ ul.plain li::before { content: ""; flex: none; width: 8px; height: 8px; border-r
 .warn { background: var(--warn-bg); color: var(--warn-ink); border-radius: 10px; padding: 12px 14px; font-size: 15px; }
 .fine { font-size: 13px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+
+.plan { display: flex; flex-direction: column; gap: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+.weeks { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.weeks li { display: flex; flex-direction: column; gap: 3px; font-size: 16px; }
+.weeks .wk { font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; }
+[dir="rtl"] .weeks .wk { letter-spacing: 0; font-size: 14px; }
 </style>
 </head>
 <body>
@@ -147,6 +153,8 @@ ul.plain li::before { content: ""; flex: none; width: 8px; height: 8px; border-r
     <div class="bars" id="r-bars"></div>
     <div class="pick" id="r-strong"></div>
     <div class="pick" id="r-grow"></div>
+    <button class="btn" type="button" id="plan-btn"></button>
+    <div class="plan" id="plan" hidden><h2 id="plan-title"></h2><ol class="weeks" id="plan-weeks"></ol><p class="fine" id="plan-note"></p></div>
     <p id="r-book"></p>
     <p class="fine" id="r-fine"></p>
     <button class="btn ghost" type="button" id="again"></button>
@@ -214,6 +222,32 @@ ul.plain li::before { content: ""; flex: none; width: 8px; height: 8px; border-r
       book: "Write your five scores in your workbook. You will use them in the next activity.",
       rFine: "This shows how you see yourself today. It is a starting point for reflection, and it changes with practice. Statements come from the public-domain International Personality Item Pool (ipip.ori.org).",
       again: "Take it again",
+      planBtn: "Show my 4-week plan", planHide: "Hide the plan",
+      planTitle: function (n) { return "Your 4-week plan: " + n; },
+      weeks: ["Week 1 · Notice", "Week 2 · Practise", "Week 3 · Apply", "Week 4 · Review"],
+      planNote: "Take a screenshot to keep this plan. Copy your week 1 action into the 30-day action plan in your workbook, and share it with your manager. This is a ready-made starting plan for this area, so adapt it to your work.",
+      plan: {
+        sa: ["At the end of each workday, write one precise word for the strongest feeling you had, and what caused it.",
+             "Name it to tame it: once a day, before you reply to something that bothers you, name the feeling in one word.",
+             "Fill in your trigger map: three situations that trigger you, what you feel in your body, and what you usually do.",
+             "Ask one person you trust: \"How do I come across under pressure?\" Compare the answer with your notes, then take this test again."],
+        sm: ["Write down each time you reacted too fast this week, and what triggered it.",
+             "Use STOP once a day before a reply or a meeting: Stop, Take a breath, Observe, Proceed.",
+             "Before one difficult conversation, use ABC: write the event, your belief about it, and one other way to see it.",
+             "Ask one colleague what they noticed in how you react. Then take this test again."],
+        mo: ["Write down which tasks gave you energy this week, and which drained you.",
+             "Write one SMARTER objective for the next three weeks, and do one small step on it every day.",
+             "Tell your manager or accountability partner your objective, and ask them to check on it.",
+             "Review what you achieved, celebrate one win, and set the next objective. Then take this test again."],
+        em: ["In each meeting, watch one person: what do they seem to feel? Write one word after the meeting.",
+             "Once a day, check your reading with a question: \"You seem worried. Is that right?\"",
+             "Before one hard conversation, use SCARF: which need is under threat for the other person? Plan one sentence that protects it.",
+             "Ask one team member: \"What is one thing I could do to understand you better?\" Then take this test again."],
+        ss: ["Count this week: how often did you ask, and how often did you tell?",
+             "Give one piece of SBI feedback every day: Situation, Behaviour, Impact. Start with positive feedback.",
+             "Hold one coaching conversation with GROW, and ask \"And what else?\" at least twice.",
+             "Ask your team: \"What should I do more of, and less of?\" Then take this test again."]
+      },
       names: { sa: "Self-awareness", sm: "Self-management", mo: "Self-motivation", em: "Empathy", ss: "Social skills" },
       what: {
         sa: "Knowing your emotions, strengths and limits.",
@@ -257,6 +291,32 @@ ul.plain li::before { content: ""; flex: none; width: 8px; height: 8px; border-r
       book: "اكتب درجاتك الخمس في كتيّب المشارك. ستستخدمها في النشاط التالي.",
       rFine: "تعرض هذه النتيجة نظرتك إلى نفسك اليوم. هي نقطة بداية للتأمل، وتتغير مع الممارسة. العبارات مأخوذة من «بنك عبارات الشخصية الدولي» المتاح للجميع (ipip.ori.org).",
       again: "أعد الاختبار",
+      planBtn: "اعرض خطتي لأربعة أسابيع", planHide: "أخفِ الخطة",
+      planTitle: function (n) { return "خطتك لأربعة أسابيع: " + n; },
+      weeks: ["الأسبوع 1 · لاحِظ", "الأسبوع 2 · تدرّب", "الأسبوع 3 · طبّق", "الأسبوع 4 · راجِع"],
+      planNote: "التقط صورة للشاشة لتحتفظ بالخطة. انقل خطوة الأسبوع الأول إلى خطة الثلاثين يومًا في كتيّب المشارك وشاركها مع مديرك. هذه خطة جاهزة كنقطة بداية لهذا الجانب، فعدّلها بما يناسب عملك.",
+      plan: {
+        sa: ["في نهاية كل يوم عمل، اكتب كلمة واحدة دقيقة تصف أقوى شعور مررت به وما سببه.",
+             "«سمِّ الشعور لتهدّئه»: مرة يوميًا، قبل أن تردّ على ما يزعجك، سمِّ شعورك بكلمة واحدة.",
+             "أكمل خريطة المحفّزات: ثلاثة مواقف تستفزّك، وما تشعر به في جسدك، وما تفعله عادةً.",
+             "اسأل شخصًا تثق به: «كيف أبدو تحت الضغط؟» وقارن إجابته بملاحظاتك، ثم أعد هذا الاختبار."],
+        sm: ["اكتب كل مرة تسرّعت فيها بردّ الفعل هذا الأسبوع وما الذي أثارها.",
+             "استخدم STOP مرة يوميًا قبل ردّ أو اجتماع: توقّف، خذ نفَسًا، لاحِظ، ثم تابِع.",
+             "قبل محادثة صعبة واحدة، استخدم ABC: اكتب الحدث، واعتقادك عنه، وطريقة أخرى للنظر إليه.",
+             "اسأل زميلًا عمّا لاحظه في ردود أفعالك، ثم أعد هذا الاختبار."],
+        mo: ["اكتب المهام التي منحتك طاقة هذا الأسبوع والمهام التي استنزفتك.",
+             "اكتب هدفًا واحدًا بصيغة SMARTER للأسابيع الثلاثة القادمة، وأنجز خطوة صغيرة نحوه كل يوم.",
+             "أخبر مديرك أو شريك المتابعة بهدفك واطلب منه أن يتابعك فيه.",
+             "راجع ما أنجزته، واحتفل بإنجاز واحد، وحدّد الهدف التالي، ثم أعد هذا الاختبار."],
+        em: ["في كل اجتماع، راقب شخصًا واحدًا: بماذا يبدو أنه يشعر؟ اكتب كلمة واحدة بعد الاجتماع.",
+             "مرة يوميًا، تأكّد من قراءتك بسؤال: «يبدو أنك قلق، هل هذا صحيح؟»",
+             "قبل محادثة صعبة واحدة، استخدم SCARF: أيّ حاجة مهدَّدة عند الطرف الآخر؟ جهّز جملة واحدة تحميها.",
+             "اسأل أحد أعضاء فريقك: «ما الشيء الواحد الذي يساعدني على فهمك أكثر؟» ثم أعد هذا الاختبار."],
+        ss: ["عُدّ هذا الأسبوع: كم مرة سألت، وكم مرة أمليت الحل؟",
+             "قدّم ملاحظة واحدة يوميًا بأسلوب SBI: الموقف، السلوك، الأثر. ابدأ بالملاحظات الإيجابية.",
+             "أجرِ محادثة توجيه واحدة بنموذج GROW، واسأل «وماذا أيضًا؟» مرتين على الأقل.",
+             "اسأل فريقك: «ما الذي تريدون أن أفعله أكثر، وما الذي أفعله أقل؟» ثم أعد هذا الاختبار."]
+      },
       names: { sa: "الوعي الذاتي", sm: "إدارة الذات", mo: "الدافعية الذاتية", em: "التعاطف", ss: "المهارات الاجتماعية" },
       what: {
         sa: "معرفة مشاعرك ونقاط قوتك وحدودك.",
@@ -282,7 +342,7 @@ ul.plain li::before { content: ""; flex: none; width: 8px; height: 8px; border-r
     }
   };
 
-  var lang = "en", idx = 0, screen = "intro";
+  var lang = "en", idx = 0, screen = "intro", planOpen = false;
   var answers = new Array(ITEMS.length).fill(0);
   var $ = function (id) { return document.getElementById(id); };
 
@@ -379,6 +439,7 @@ ul.plain li::before { content: ""; flex: none; width: 8px; height: 8px; border-r
     if (hi === lo) { lo = COMPS[COMPS.length - 1]; } // all equal: still give one of each
     fillPick($("r-strong"), t.strong, t.names[hi], t.use[hi]);
     fillPick($("r-grow"), t.grow, t.names[lo], t.tip[lo]);
+    renderPlan(t, t.planTitle(t.names[lo]), t.plan[lo]);
     $("r-book").textContent = t.book;
     $("r-fine").textContent = t.rFine;
     $("again").textContent = t.again;
@@ -410,7 +471,23 @@ ul.plain li::before { content: ""; flex: none; width: 8px; height: 8px; border-r
     if (idx < ITEMS.length - 1) { idx += 1; renderQuestion(); }
     else { show("result"); renderResult(); }
   });
-  $("again").addEventListener("click", function () { answers.fill(0); idx = 0; show("intro"); renderAll(); });
+  $("again").addEventListener("click", function () { answers.fill(0); idx = 0; planOpen = false; show("intro"); renderAll(); });
+
+  function renderPlan(t, title, weeks) {
+    $("plan-btn").textContent = planOpen ? t.planHide : t.planBtn;
+    $("plan-btn").setAttribute("aria-expanded", planOpen ? "true" : "false");
+    $("plan").hidden = !planOpen;
+    $("plan-title").textContent = title;
+    var ol = $("plan-weeks"); ol.innerHTML = "";
+    weeks.forEach(function (text, i) {
+      var li = document.createElement("li");
+      var wk = document.createElement("span"); wk.className = "wk"; wk.textContent = t.weeks[i];
+      var tx = document.createElement("span"); tx.textContent = text;
+      li.appendChild(wk); li.appendChild(tx); ol.appendChild(li);
+    });
+    $("plan-note").textContent = t.planNote;
+  }
+  $("plan-btn").addEventListener("click", function () { planOpen = !planOpen; renderResult(); });
 
   renderAll();
 })();
