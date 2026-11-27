@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Big Five Style Check</title>
+<title>My Personality Profile</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
 <style>
 html{color-scheme:light}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}
@@ -231,17 +231,17 @@ ul.plain li::before { content: ""; flex: none; width: 8px; height: 8px; border-r
   var T = {
     en: {
       brand: "Head, Heart & Habits",
-      iTitle: "Know your style: the Big Five",
+      iTitle: "My Personality Profile",
       iLead: "30 short statements about how you usually are. Your five results appear on this screen as soon as you finish.",
       iPoints: ["Takes about 4 minutes", "Private: no name, nothing is saved or sent", "No position is good or bad. Answer as you really are, not as you wish to be"],
       start: "Start",
-      iFine: "A self-reflection tool for today's session. It is not a professional or clinical assessment.",
+      iFine: "A self-reflection tool for today's session. It is based on the Big Five personality model. It is not a professional or clinical assessment.",
       stem: "How much is this like you?",
       opts: ["Not at all like me", "A little like me", "Somewhat like me", "Mostly like me", "Very much like me"],
       count: function (n, t) { return "Statement " + n + " of " + t; },
       left: function (m) { return m > 0 ? m + " left" : "Last one"; },
       back: "Back", next: "Next", finish: "See my result",
-      rTitle: "Your style",
+      rTitle: "Your personality profile",
       rLead: "Each trait is a slider, not a box. The dot shows where you sit today. No position is good or bad.",
       warn: "You gave the same answer to almost every statement, so this result may not reflect you well. Consider taking it again and reading each statement slowly.",
       book: "Mark your five positions on Workbook Sheet 3. Then think: how does this profile show up when you are under pressure?",
@@ -260,7 +260,7 @@ ul.plain li::before { content: ""; flex: none; width: 8px; height: 8px; border-r
         o: ["Once this week, try a new way of doing a routine task before you judge it.", "Pick one idea and take it all the way to finished before you start another."],
         c: ["Each morning, write your top three tasks and a finish time for each.", "Give one task with a clear result and deadline, and let the person plan how to do it."],
         e: ["In each meeting, share one thought in the first ten minutes.", "In each meeting, ask a question and wait for the answer before you speak again."],
-        a: ["Before you disagree, say one thing you value in the other person's view.", "Once this week, say the difficult thing you would normally hold back, using SBI."],
+        a: ["Before you disagree, say one thing you value in the other person's view.", "Once this week, say the difficult thing you would normally hold back: what you saw and the effect it had."],
         s: ["Use STOP at the first body signal of stress, at least once a day.", "In tense moments, say out loud that you see the pressure, and what you will do about it."]
       },
       other: {
@@ -270,7 +270,7 @@ ul.plain li::before { content: ""; flex: none; width: 8px; height: 8px; border-r
         a: ["With someone who values harmony: ask for their opinion first, and thank them when they disagree with you.", "With someone direct: do not take it personally. Ask what result they want."],
         s: ["With someone very calm: tell them what worries you in clear facts, so they see the urgency.", "With someone who feels stress strongly: listen first, then give certainty about the next step."]
       },
-      lineLabel: "Your style in one line", standLabel: "What stands out most",
+      lineLabel: "Your personality in one line", standLabel: "What stands out most",
       lineTwo: function (a, b) { return "You are " + a + ", and " + b + "."; },
       lineOne: function (a) { return "You are " + a + ", and balanced on the other four traits."; },
       lineNone: "You are balanced across all five traits, and you adapt to the situation.",
@@ -308,7 +308,7 @@ ul.plain li::before { content: ""; flex: none; width: 8px; height: 8px; border-r
             "You get energy from people and think by talking. Under pressure you may fill the silence. Pause and ask the quiet ones first."],
         a: ["You are direct and comfortable disagreeing. Under pressure it can sound harsh. Show that you care before you challenge.",
             "You can support and you can challenge. Under pressure, check which one the person in front of you needs.",
-            "You value harmony and trust. Under pressure you may avoid a hard conversation. Use SBI to say it clearly and kindly."],
+            "You value harmony and trust. Under pressure you may avoid a hard conversation. Say what you saw and the effect it had, clearly and kindly."],
         s: ["You feel stress quickly and strongly, which also makes you spot problems early. Under pressure, use STOP before you reply.",
             "You are usually steady, with moments of stress. Under pressure, use STOP at the first signal in your body.",
             "You stay calm when things heat up. Under pressure others may think you miss the urgency. Say that you see it, and what you will do."]
@@ -316,17 +316,17 @@ ul.plain li::before { content: ""; flex: none; width: 8px; height: 8px; border-r
     },
     ar: {
       brand: "العقل والقلب والعادات",
-      iTitle: "اعرف أسلوبك: السمات الخمس الكبرى",
+      iTitle: "ملف شخصيتي",
       iLead: "30 عبارة قصيرة عن طبيعتك المعتادة. تظهر نتائجك الخمس على هذه الشاشة فور انتهائك.",
       iPoints: ["يستغرق نحو 4 دقائق", "خاص بك: بلا اسم، ولا يُحفظ أو يُرسل أي شيء", "لا يوجد موضع جيد أو سيئ. أجب كما أنت فعلًا، لا كما تتمنى أن تكون"],
       start: "ابدأ",
-      iFine: "أداة للتأمل الذاتي في جلسة اليوم، وليست تقييمًا مهنيًا أو طبيًا.",
+      iFine: "أداة للتأمل الذاتي في جلسة اليوم، مبنية على نموذج السمات الخمس الكبرى للشخصية، وليست تقييمًا مهنيًا أو طبيًا.",
       stem: "إلى أي حدّ تشبهك هذه العبارة؟",
       opts: ["لا تشبهني إطلاقًا", "تشبهني قليلًا", "تشبهني إلى حدٍّ ما", "تشبهني غالبًا", "تشبهني تمامًا"],
       count: function (n, t) { return "العبارة " + n + " من " + t; },
       left: function (m) { return m > 0 ? "المتبقي " + m : "العبارة الأخيرة"; },
       back: "السابق", next: "التالي", finish: "اعرض نتيجتي",
-      rTitle: "أسلوبك",
+      rTitle: "ملف شخصيتك",
       rLead: "كل سمة مقياس متدرّج وليست خانة. النقطة تبيّن موضعك اليوم، ولا يوجد موضع جيد أو سيئ.",
       warn: "اخترت الإجابة نفسها لمعظم العبارات، لذلك قد لا تعبّر هذه النتيجة عنك بدقة. يُفضّل أن تعيد الاختبار وتقرأ كل عبارة بتمهّل.",
       book: "حدّد مواضعك الخمسة في الورقة 3 من كتيّب المشارك. ثم فكّر: كيف يظهر هذا الأسلوب عندما تكون تحت الضغط؟",
@@ -345,7 +345,7 @@ ul.plain li::before { content: ""; flex: none; width: 8px; height: 8px; border-r
         o: ["مرة هذا الأسبوع، جرّب طريقة جديدة لمهمة معتادة قبل أن تحكم عليها.", "اختر فكرة واحدة وأكملها حتى النهاية قبل أن تبدأ غيرها."],
         c: ["كل صباح، اكتب أهم ثلاث مهام ووقت الانتهاء من كل واحدة.", "أسند مهمة واحدة بنتيجة وموعد واضحين، واترك لصاحبها تخطيط الطريقة."],
         e: ["في كل اجتماع، شارك برأي واحد في أول عشر دقائق.", "في كل اجتماع، اطرح سؤالًا وانتظر الإجابة قبل أن تتكلم مجددًا."],
-        a: ["قبل أن تعترض، اذكر شيئًا واحدًا تقدّره في رأي الطرف الآخر.", "مرة هذا الأسبوع، قل الأمر الصعب الذي كنت ستسكت عنه، بأسلوب SBI."],
+        a: ["قبل أن تعترض، اذكر شيئًا واحدًا تقدّره في رأي الطرف الآخر.", "مرة هذا الأسبوع، قل الأمر الصعب الذي كنت ستسكت عنه: ما رأيته وما أثره."],
         s: ["استخدم STOP عند أول إشارة توتر في جسدك، مرة يوميًا على الأقل.", "في اللحظات المتوترة، قل بصوت مسموع إنك ترى الضغط وماذا ستفعل حياله."]
       },
       other: {
@@ -355,7 +355,7 @@ ul.plain li::before { content: ""; flex: none; width: 8px; height: 8px; border-r
         a: ["مع من يحرص على الانسجام: اسأله عن رأيه أولًا، واشكره عندما يخالفك.", "مع الشخص الصريح: لا تأخذ كلامه على محمل شخصي، واسأله عن النتيجة التي يريدها."],
         s: ["مع الشخص شديد الهدوء: اشرح له ما يقلقك بحقائق واضحة ليدرك أهمية الأمر.", "مع من يتأثر بالضغط بقوة: أصغِ أولًا، ثم وضّح له الخطوة التالية بثقة."]
       },
-      lineLabel: "أسلوبك في سطر واحد", standLabel: "أبرز ما يميّزك",
+      lineLabel: "شخصيتك في سطر واحد", standLabel: "أبرز ما يميّزك",
       lineTwo: function (a, b) { return "تميل إلى " + a + "، وإلى " + b + "."; },
       lineOne: function (a) { return "تميل إلى " + a + "، وأنت متوازن في السمات الأربع الأخرى."; },
       lineNone: "أنت متوازن في السمات الخمس، وتتكيّف مع الموقف.",
@@ -393,7 +393,7 @@ ul.plain li::before { content: ""; flex: none; width: 8px; height: 8px; border-r
             "تستمد طاقتك من الناس وتفكّر وأنت تتكلم. تحت الضغط قد تملأ الصمت بالكلام. توقّف واسأل الهادئين أولًا."],
         a: ["أنت صريح ولا تتردد في الاختلاف. تحت الضغط قد يبدو كلامك قاسيًا. أظهر اهتمامك قبل أن تعترض.",
             "تستطيع أن تدعم وأن تعترض. تحت الضغط، تحقّق مما يحتاجه الشخص الذي أمامك.",
-            "تقدّر الانسجام والثقة. تحت الضغط قد تتجنب محادثة صعبة. استخدم SBI لتقولها بوضوح ولطف."],
+            "تقدّر الانسجام والثقة. تحت الضغط قد تتجنب محادثة صعبة. اذكر ما رأيته وأثره، بوضوح ولطف."],
         s: ["تشعر بالضغط بسرعة وبقوة، وهذا يجعلك تلاحظ المشكلات مبكرًا. تحت الضغط، استخدم STOP قبل أن تردّ.",
             "أنت متّزن في العادة مع لحظات توتر. تحت الضغط، استخدم STOP عند أول إشارة في جسدك.",
             "تبقى هادئًا عندما يشتدّ الموقف. تحت الضغط قد يظن الآخرون أنك لا ترى خطورة الأمر. قل إنك تراها وماذا ستفعل."]
